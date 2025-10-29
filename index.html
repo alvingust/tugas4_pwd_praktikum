@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tombol Scroll ke Atas (JavaScript)</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0 20px;
+      line-height: 1.8;
+      background-color: #f4f4f4;
+    }
+
+    h1 {
+      text-align: center;
+      margin-top: 40px;
+    }
+
+    .content {
+      height: 2000px;
+      background: linear-gradient(white, lightblue);
+    }
+
+    /* Tombol Scroll ke Atas */
+    #scrollBtn {
+      display: none;
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      z-index: 100;
+      background-color: #007bff;
+      color: white;
+      border: none;
+      padding: 15px;
+      border-radius: 50%;
+      font-size: 20px;
+      cursor: pointer;
+      opacity: 0.7;
+      transition: opacity 0.3s, transform 0.3s;
+    }
+
+    #scrollBtn:hover {
+      opacity: 1;
+      transform: scale(1.1);
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Latihan Tombol Scroll ke Atas</h1>
+  <p>Gulir ke bawah untuk melihat tombol muncul.</p>
+
+  <div class="content"></div>
+
+  <button id="scrollBtn">↑</button>
+
+  <script>
+    // Ambil tombol
+    const scrollBtn = document.getElementById("scrollBtn");
+
+    // Saat user scroll, jalankan fungsi
+    window.onscroll = function() {
+      tampilkanTombol();
+    };
+
+    // Fungsi untuk menampilkan tombol jika sudah scroll > 400px
+    function tampilkanTombol() {
+      if (document.body.scrollTop > 400 || document.documentElement.scrollTop > 400) {
+        scrollBtn.style.display = "block";
+      } else {
+        scrollBtn.style.display = "none";
+      }
+    }
+
+    // Ketika tombol diklik, scroll ke atas dengan efek halus
+    scrollBtn.addEventListener("click", function() {
+      window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+      });
+    });
+  </script>
+
+</body>
+</html>
